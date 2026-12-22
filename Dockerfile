@@ -4,10 +4,9 @@ FROM python:3.11-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
+# Certbot and its Route 53 plugin are installed from pip (requirements.txt), not apt, to stay current
 RUN apt-get update && apt-get install -y \
     cron \
-    certbot \
-    python3-certbot-dns-route53 \
     curl \
     --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*

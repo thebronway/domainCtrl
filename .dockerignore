@@ -25,3 +25,14 @@ logs/
 # --- Not needed in the image ---
 screenshots/
 docker-compose.yml
+
+# --- Development and test ---
+data-dev/
+.venv-test/
+.pytest_cache/
+tests/
+scripts/
+.github/
+requirements-dev.txt
+pytest.ini
+docker-compose.dev.yml

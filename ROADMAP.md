@@ -1,25 +1,16 @@
 # domainCtrl Roadmap
 
 *Last updated: 2026-12-21*  
-*Current Version: v0.6.8*
+*Current Version: v0.6.9*
 
 ## Overview
 This document tracks planned improvements, enhancements, and technical debt for domainCtrl.
 
 ## Release Roadmap
 
-### Release v0.6.9
-- Logo Refresh
-- Footer Update
-  - Left Alligned
-    - domainCtrl vx.x.x
-  - Right Alligned
-    - (Globe Icon) Developer's Website [brian.conway.im]
-    - (Git icon) Report An Issue [https://github.com/thebronway/domainCtrl/issues]
-    - (Coffee Icon) Support domainCtrl [https://buymeacoffee.com/brianconway]
-
 ### Release v0.7.0: UI Polish & Frontend Refinements (Feature Release)
 **Focus:** Cleaning up the user interface and improving dashboard usability.
+- Logo Refresh
 * **Filter & Navigation Improvements**
   * **Goal:** Add up/down/reset behavior to the domain filter, and ensure the reset button only appears when actively filtering.
   * **Value:** Makes navigating a large list of domains significantly smoother and more intuitive.

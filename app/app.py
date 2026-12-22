@@ -5,6 +5,7 @@ from datetime import datetime
 from logging.handlers import RotatingFileHandler
 from flask import Flask, jsonify
 from app.config import Config
+from app.version import __version__
 
 # --- Application Setup ---
 
@@ -67,6 +68,11 @@ app.secret_key = os.environ.get('FLASK_SECRET_KEY', 'default_insecure_key_CHANGE
 
 # This is what the @login_required decorator reads.
 app.config.update(config.settings)
+
+# Make the app version available to every template (footer)
+@app.context_processor
+def inject_version():
+    return {"app_version": __version__}
 
 # --- Import Routes ---
 logger.info("Importing web routes...")

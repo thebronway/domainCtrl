@@ -19,3 +19,7 @@ logs/
 
 # --- OS-specific files ---
 .DS_Store
+# --- Development and test ---
+data-dev/
+.venv-test/
+.pytest_cache/

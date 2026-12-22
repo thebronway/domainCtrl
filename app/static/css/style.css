@@ -83,12 +83,49 @@ body {
 }
 
 .app-footer {
-    text-align: center;
-    padding: 20px 0;
-    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 20px;
+    box-sizing: border-box;
     font-size: 0.85em;
     color: var(--text-color-light);
 }
+
+.footer-version {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background-color: var(--page-bg-color);
+    color: var(--text-color-light);
+    cursor: default;
+}
+
+.footer-right { display: flex; flex-wrap: wrap; gap: 8px; }
+.app-footer a.footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    background-color: var(--page-bg-color);
+    color: var(--text-color-light);
+    text-decoration: none;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+.app-footer a.footer-link:hover { text-decoration: none; }
+.app-footer a.footer-link-site:hover { color: var(--link-color); border-color: var(--link-color); }
+.app-footer a.footer-link-github:hover { color: var(--button-text); background-color: #24292f; border-color: #24292f; }
+.app-footer a.footer-link-coffee:hover { color: #000000; background-color: #ffdd00; border-color: #ffdd00; }
+:root.dark-mode .app-footer a.footer-link-github:hover { color: #24292f; background-color: #f0f6fc; border-color: #f0f6fc; }
+.footer-icon { width: 14px; height: 14px; flex-shrink: 0; }
 
 .app-footer a { color: var(--link-color); text-decoration: none; }
 .app-footer a:hover { color: var(--link-hover-color); text-decoration: underline; }
@@ -534,6 +571,8 @@ th:last-child .tooltip .tooltip-text::after { left: auto; right: 10%; }
    ========================================= */
 @media (max-width: 768px) {
     .container { margin: 0; padding: 10px; border: none; box-shadow: none; }
+    .app-footer { flex-direction: column; align-items: center; padding: 20px 10px; text-align: center; }
+    .footer-right { flex-direction: column; align-items: center; gap: 8px; }
     
     /* Toggle Visibility */
     .mobile-only { display: inline !important; }

@@ -1,7 +1,7 @@
 # domainCtrl
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Version](https://img.shields.io/badge/version-v0.6.8-blue.svg)
+![Version](https://img.shields.io/badge/version-v0.6.9-blue.svg)
 ![Docker](https://img.shields.io/docker/pulls/thebronway/domainctrl?logo=docker)
 
 ### A Self-Hosted, Automated DDNS & SSL Certificate Manager.
@@ -78,6 +78,8 @@ docker run -d \\
   thebronway/domainctrl:latest
 ```
 
+Images are published for `linux/amd64` and `linux/arm64`.
+
 Or with Docker Compose, from a clone of this repository:
 
 ```bash
@@ -133,6 +135,20 @@ Secrets for notifications can be configured in the Settings UI or passed as envi
 | `MSTEAMS_WEBHOOK_URL` | Microsoft Teams Webhook URL. |
 | `PUSHOVER_URL` | Apprise-format Pushover URL. |
 | `GCHAT_WEBHOOK_URL` | Google Chat Webhook URL. |
+
+## Development
+
+Everything runs in Docker; nothing needs to be installed on the host.
+
+```bash
+./scripts/test.sh        # run the pytest suite
+./scripts/build-dev.sh   # tests, then build and start the development instance on port 3637
+./scripts/build.sh       # tests, then build and restart production
+```
+
+The development instance (`docker-compose.dev.yml`) always runs with `PROVIDER=demo`, so it never touches DNS records or certificates. Its data is stored in `./data-dev/`.
+
+Pushing a `vX.Y.Z` tag runs the GitHub workflow, which tests the code, smoke-tests the image and publishes the multi-arch image to Docker Hub.
 
 ## Author
 Check out my other projects at [brian.conway.im](https://brian.conway.im/).  

@@ -1,0 +1,21 @@
+# Development instance. Runs beside production with its own image, port and data.
+# Demo mode only: it never calls Route 53 or Let's Encrypt, so it cannot touch real DNS or certificates.
+name: domainctrl-dev
+
+services:
+  domainctrl-dev:
+    image: domainctrl:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: domainctrl-dev
+    ports:
+      - "3637:8080"
+    volumes:
+      - ./data-dev/config:/config
+      - ./data-dev/logs:/logs
+      - ./data-dev/certs:/certs
+    restart: unless-stopped
+    environment:
+      PROVIDER: demo
+      TZ: ${TZ:-America/New_York}
