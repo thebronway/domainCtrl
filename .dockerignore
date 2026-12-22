@@ -11,11 +11,17 @@ app/__pycache__/
 # --- Config & Secrets ---
 # Do NOT copy secrets or config examples into the image
 .env
+.env.*
 config_example/
 app_state.json
 
 # --- Volumes ---
 # These are mounted at runtime, NEVER copy them in
+data/
 config/
 certs/
 logs/
+
+# --- Not needed in the image ---
+screenshots/
+docker-compose.yml

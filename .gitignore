@@ -6,11 +6,14 @@ app/__pycache__/
 # --- Local Config & Secrets ---
 # NEVER commit your secrets or runtime config
 .env
+.env.*
+!.env.example
 config/
 app_state.json
 
 # --- Sensitive Volumes ---
 # NEVER commit certificates or logs
+data/
 certs/
 logs/
 

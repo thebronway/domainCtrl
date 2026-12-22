@@ -1,7 +1,7 @@
 # domainCtrl Roadmap
 
-*Last updated: 2026-10-27*  
-*Current Version: v0.6.7*
+*Last updated: 2026-12-21*  
+*Current Version: v0.6.8*
 
 ## Overview
 This document tracks planned improvements, enhancements, and technical debt for domainCtrl.
@@ -9,7 +9,14 @@ This document tracks planned improvements, enhancements, and technical debt for 
 ## Release Roadmap
 
 ### Release v0.6.9
-- Reorganize / clean up project directory
+- Logo Refresh
+- Footer Update
+  - Left Alligned
+    - domainCtrl vx.x.x
+  - Right Alligned
+    - (Globe Icon) Developer's Website [brian.conway.im]
+    - (Git icon) Report An Issue [https://github.com/thebronway/domainCtrl/issues]
+    - (Coffee Icon) Support domainCtrl [https://buymeacoffee.com/brianconway]
 
 ### Release v0.7.0: UI Polish & Frontend Refinements (Feature Release)
 **Focus:** Cleaning up the user interface and improving dashboard usability.

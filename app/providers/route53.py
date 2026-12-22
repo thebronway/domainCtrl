@@ -36,7 +36,9 @@ class Route53Provider(BaseDNSProvider):
                     if domain.endswith(zone['Name'][:-1]):
                         return zone['Id']
         except Exception as e:
-            logger.error(f"R53 API Error: {e}")
+            logger.error(f"[{domain}] R53 API Error: {e}")
+            return None
+        logger.error(f"[{domain}] No Route 53 hosted zone found for this domain.")
         return None
 
     def get_record_ip(self, domain):
@@ -53,7 +55,7 @@ class Route53Provider(BaseDNSProvider):
                 if 'AliasTarget' in sets[0]: return f"ALIAS: {sets[0]['AliasTarget']['DNSName']}"
             return None
         except ClientError as e:
-            logger.error(f"Error getting record for {domain}: {e}")
+            logger.error(f"[{domain}] Error getting A record: {e}")
             return None
 
     def update_record_ip(self, domain, new_ip):
@@ -73,7 +75,7 @@ class Route53Provider(BaseDNSProvider):
             )
             return True
         except ClientError as e:
-            logger.error(f"Error updating record for {domain}: {e}")
+            logger.error(f"[{domain}] Error updating A record: {e}")
             return False
 
     def get_certbot_flags(self):

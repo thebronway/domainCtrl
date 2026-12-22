@@ -1,7 +1,7 @@
 # domainCtrl
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Version](https://img.shields.io/badge/version-v0.6.7-blue.svg)
+![Version](https://img.shields.io/badge/version-v0.6.8-blue.svg)
 ![Docker](https://img.shields.io/docker/pulls/thebronway/domainctrl?logo=docker)
 
 ### A Self-Hosted, Automated DDNS & SSL Certificate Manager.
@@ -77,6 +77,15 @@ docker run -d \\
   --restart unless-stopped \\
   thebronway/domainctrl:latest
 ```
+
+Or with Docker Compose, from a clone of this repository:
+
+```bash
+cp .env.example .env   # then fill in your credentials
+docker compose up -d
+```
+
+Config and logs are stored in `./data/`. Set `CERTS_DIR` in `.env` to write certificates to a folder your reverse proxy reads.
 
 ### 3. Configure
 1.  Open `http://localhost:8080`.

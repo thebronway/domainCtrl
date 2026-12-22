@@ -1,0 +1,15 @@
+services:
+  domainctrl:
+    image: thebronway/domainctrl:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: domainCtrl
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - ./data/config:/config
+      - ./data/logs:/logs
+      - ${CERTS_DIR:-./data/certs}:/certs
+    restart: unless-stopped
+    env_file: .env

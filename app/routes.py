@@ -18,6 +18,7 @@ from app.scheduler import (
     run_ssl_check, 
     save_state,
     get_user_timezone,
+    get_domain_state,
     notify_service,
     get_current_time_in_tz
 )
@@ -415,9 +416,11 @@ def trigger_create_cert(domain_name):
         # --- GENERIC CALL: Get flags from the loaded provider ---
         certbot_flags = dns_provider.get_certbot_flags()
         
+        logger.info(f"[{domain_name}] Manual certificate creation started (Wildcard: {is_wildcard})...")
         success, output = cert_service.create_certificate(domain_name, is_wildcard, certbot_flags)
         
         if not success:
+            logger.error(f"[{domain_name}] Certificate creation FAILED. Output: {output}")
             flash(f"Failed to create certificate: {output}", "danger")
             if send_alerts:
                 notify_service.send_notification(f"SSL Creation FAILED for {domain_name}", f"Error:\n{output}")
@@ -425,13 +428,16 @@ def trigger_create_cert(domain_name):
 
         new_expiry_date = cert_monitor.get_cert_expiration_date(domain_name)
         if new_expiry_date:
-            app_state['domain_states'][domain_name]['ssl_expiration'] = new_expiry_date
+            get_domain_state(domain_name)['ssl_expiration'] = new_expiry_date
+            logger.info(f"[{domain_name}] Certificate created successfully. Expires: {new_expiry_date.strftime('%Y-%m-%d')}")
             flash(f"Successfully created certificate for {domain_name}.", "success")
             if send_alerts:
                 notify_service.send_notification(f"SSL Created for {domain_name}", f"Expires: {new_expiry_date.strftime('%Y-%m-%d')}")
         else:
+            logger.warning(f"[{domain_name}] Certbot ran, but cert file not found.")
             flash(f"Certbot ran, but cert file not found.", "warning")
     except Exception as e:
+        logger.exception(f"[{domain_name}] Error during certificate creation: {e}")
         flash(f"Error: {e}", "danger")
     
     save_state()
@@ -475,12 +481,12 @@ def trigger_refresh_ip(domain_name):
         # --- GENERIC CALL: Get Record IP ---
         ip = dns_provider.get_record_ip(domain_name)
         
-        if domain_name not in app_state['domain_states']:
-             app_state['domain_states'][domain_name] = {}
-        app_state['domain_states'][domain_name]['recorded_ip'] = ip
+        get_domain_state(domain_name)['recorded_ip'] = ip
         save_state()
+        logger.info(f"[{domain_name}] Manual refresh of recorded IP. Value: {ip or 'N/A'}")
         flash(f"Refreshed Recorded IP for {domain_name}. Value: {ip or 'N/A'}", "info")
     except Exception as e:
+        logger.exception(f"[{domain_name}] Error refreshing recorded IP: {e}")
         flash(f"Error refreshing IP: {e}", "danger")
     return redirect(url_for('index'))
 
@@ -500,15 +506,20 @@ def trigger_force_update_ip(domain_name):
             flash("Cannot update IP: Public IP is unknown.", "danger")
             return redirect(url_for('index'))
 
+        logger.info(f"[{domain_name}] Manual forced update to {public_ip} started...")
         success = dns_provider.update_record_ip(domain_name, public_ip)
         
         if success:
-            app_state['domain_states'][domain_name]['recorded_ip'] = public_ip
-            app_state['domain_states'][domain_name]['last_update_time'] = get_current_time_in_tz()
+            domain_state = get_domain_state(domain_name)
+            domain_state['recorded_ip'] = public_ip
+            domain_state['last_update_time'] = get_current_time_in_tz()
             save_state()
+            logger.info(f"[{domain_name}] Successfully updated to {public_ip} (manual)")
             flash(f"Successfully forced update for {domain_name}.", "success")
         else:
+            logger.error(f"[{domain_name}] Manual forced update FAILED via Provider.")
             flash(f"Failed to force update for {domain_name}.", "danger")
     except Exception as e:
+        logger.exception(f"[{domain_name}] Error during forced update: {e}")
         flash(f"An error occurred: {e}", "danger")
     return redirect(url_for('index'))

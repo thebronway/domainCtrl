@@ -169,6 +169,10 @@ def get_user_timezone():
         logger.warning(f"Unknown timezone '{tz_name}'. Defaulting to UTC.")
         return pytz.timezone('UTC')
 
+def get_domain_state(domain_name):
+    """Returns the state dict for a domain, creating it if the domain is new."""
+    return app_state['domain_states'].setdefault(domain_name, {})
+
 def get_current_time_in_tz():
     """Returns a timezone-aware datetime object for 'now'."""
     tz = get_user_timezone()
